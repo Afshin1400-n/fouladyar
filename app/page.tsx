@@ -82,10 +82,10 @@ export default function HomePage() {
               </div>
               <div className="flex-1">
                 <h3 className="text-base font-bold text-slate-900 mb-1 group-hover:text-blue-600 transition">
-                  ورود مشتریان
+                  ورود مشتری ها
                 </h3>
                 <p className="text-xs text-slate-500 leading-relaxed">
-                  مشاهده حواله‌ها، صورت‌برش‌ها و سابقه سفارشات
+             مشاهده حواله‌ها، صورت‌برش‌ها و سابقه سفارشات
                 </p>
               </div>
             </div>
