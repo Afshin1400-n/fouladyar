@@ -1,20 +1,53 @@
 # فولادیار کوروش | Fouladyar Kourosh
 
-A web-based management system designed to simplify customer management, order tracking, product inventory workflows, and cutting invoices for Fouladyar Kourosh Steel Group.
+A web-based management system designed to simplify customer management, order tracking, and cutting invoice management for Fouladyar Kourosh Steel Group.
 
-**Live Demo:** [View Live Demo](YOUR_VERCEL_DEPLOYMENT_URL)
-
-**GitHub Repository:** [Afshin1400-n/fouladyar](https://github.com/Afshin1400-n/fouladyar)
+<p align="center">
+  <a href="https://fouladyar.vercel.app">
+    <strong>🚀 Live Demo</strong>
+  </a>
+  |
+  <a href="https://github.com/Afshin1400-n/fouladyar">
+    <strong>GitHub Repository</strong>
+  </a>
+</p>
 
 ---
 
-## Overview
+## 📸 Screenshots
+
+### Homepage
+![Homepage](screenshots/home.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Customer Dashboard
+![Customer Dashboard](screenshots/customer-dashboard.png)
+
+### Orders Management
+![Orders Management](screenshots/orders.png)
+
+### Cutting Invoices
+![Cutting Invoices](screenshots/invoices.png)
+
+---
+
+## 🎬 Demo Preview
+
+A short preview of the application in action:
+
+![Application Demo](screenshots/demo.gif)
+
+---
+
+## 📌 Overview
 
 Fouladyar Kourosh is a responsive web application built to help manage customer accounts, steel orders, invoices, and administrative operations in one centralized platform.
 
 The application provides separate access for customers and administrators, allowing each user to access the features relevant to their role.
 
-## Features
+## ✨ Features
 
 ### Customer Panel
 - Customer authentication and login.
@@ -38,7 +71,7 @@ The application provides separate access for customers and administrators, allow
 - API-based data communication.
 - Form validation and error handling.
 
-## Tech Stack
+## 🛠 Tech Stack
 
 | Technology | Purpose |
 |---|---|
@@ -52,7 +85,7 @@ The application provides separate access for customers and administrators, allow
 | JSON Server | Backend API during development |
 | Vercel | Deployment |
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 app/
@@ -72,7 +105,7 @@ app/
 └── page.tsx
 ```
 
-## Getting Started
+## 🚀 Getting Started
 
 ### 1. Clone the repository
 
@@ -100,7 +133,7 @@ Create a `.env.local` file in the project root:
 NEXT_PUBLIC_API_URL=http://localhost:4000
 ```
 
-Set the API URL to your backend server address.
+Set this variable to the URL of your running backend API.
 
 ### 5. Start the development server
 
@@ -110,33 +143,33 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Production Build
-
-To create an optimized production build:
+## 🏗 Production Build
 
 ```bash
 npm run build
 ```
 
-To run the production application locally:
+Start the production server locally:
 
 ```bash
 npm start
 ```
 
-## Deployment
+## ☁️ Deployment
 
-This project is deployed using [Vercel](https://fouladyar.vercel.app).
+The application is deployed on Vercel:
 
-For deployment, configure the required environment variables in your Vercel project settings.
+**Live Demo:** https://fouladyar.vercel.app
 
-## Project Goals
+For deployment, configure the required environment variables in your Vercel project settings and make sure the backend API is publicly accessible.
 
-This project was developed to build practical experience with modern frontend development technologies, including Next.js, TypeScript, Zustand, and API integration.
+## 🎯 Project Goals
+
+This project was developed to gain practical experience with modern frontend development technologies, including Next.js, TypeScript, Zustand, and API integration.
 
 It demonstrates practical implementation of authentication flows, role-based interfaces, state management, data handling, and responsive UI development.
 
-## Developer
+## 👨‍💻 Developer
 
 **Frontend Developer:** Afshin
 
