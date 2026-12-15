@@ -1,372 +1,159 @@
 
 "use client";
 
-import { create } from "zustand";
-import axios from "axios";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import useStore from "./store/store";
+import {
+  Building2,
+  Package,
+  FileText,
+  Users,
+  Sparkles,
+  UserCircle,
+  ShieldCheck,
+} from "lucide-react";
 
-// ==================== Types ====================
+export default function HomePage() {
+  const { isAuthenticated } = useStore();
+  const router = useRouter();
 
-export type Customer = {
-  id: string;
-  name: string;
-  phone?: string;
-  address?: string;
-  nationalId: string;
-  password: string;
-  economicCode?: string;
-  createdAt?: string;
-};
-
-export type Admin = {
-  id: string;
-  name: string;
-  nationalId: string;
-  password: string;
-  role: "admin";
-};
-
-export type Order = {
-  id: string;
-  orderNumber: string;
-  customerId: string;
-  customerName: string;
-  customerPhone?: string;
-  customerAddress?: string;
-  date: string;
-  status: string;
-  productType: string;
-  brand: string;
-  thickness: number;
-  width: number;
-  unit: string;
-  totalWeight: number;
-  cutWeight: number;
-  remainingWeight: number;
-  unitPrice: number;
-  paid: boolean;
-  paymentDate: string | null;
-  shipped: boolean;
-  shippedDate: string | null;
-  invoiceIssued: boolean;
-  invoiceNumber?: string;
-  invoiceDate?: string;
-  notes?: string;
-  createdAt: string;
-  updatedAt: string;
-};
-
-export type InvoiceItem = {
-  row: number;
-  productType: string;
-  brand: string;
-  thickness: number;
-  width: number;
-  length: string;
-  quantity: string;
-  bundle: string;
-  weight: number;
-  cutType: string;
-};
-
-export type Invoice = {
-  id: string;
-  orderId: string;
-  orderNumber: string;
-  customerId: string;
-  customerName: string;
-  date: string;
-  status: string;
-  items: InvoiceItem[];
-  totalItems: number;
-  totalWeightInvoices: number;
-  notes: string | null;
-  createdAt: string;
-  finalizedAt: string;
-};
-
-type AuthResult = {
-  success: boolean;
-  message: string;
-};
-
-// ==================== Store State ====================
-
-type StoreState = {
-  // کاربر عادی
-  users: Customer[];
-  currentUser: Customer | null;
-  isAuthenticated: boolean;
-
-  // ادمین
-  adminUser: Admin | null;
-  isAdminAuthenticated: boolean;
-
-  // اطلاعات ادمین
-  allCustomers: Customer[];
-  allOrders: Order[];
-  allInvoices: Invoice[];
-  adminLoading: boolean;
-
-  // عمومی
-  loading: boolean;
-  error: string | null;
-
-  // توابع کاربر عادی
-  fetchUsers: () => Promise<void>;
-  login: (
-    nationalId: string,
-    password: string
-  ) => Promise<AuthResult>;
-  logout: () => void;
-  setCurrentUser: (user: Customer) => void;
-
-  // توابع ادمین
-  adminLogin: (
-    nationalId: string,
-    password: string
-  ) => Promise<AuthResult>;
-  adminLogout: () => void;
-
-  // دریافت اطلاعات ادمین
-  fetchAdminData: () => Promise<void>;
-};
-
-// ==================== API URL ====================
-
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
-
-// ==================== Zustand Store ====================
-
-const useStore = create<StoreState>((set) => ({
-  // ==================== Initial State ====================
-
-  users: [],
-  currentUser: null,
-  isAuthenticated: false,
-
-  adminUser: null,
-  isAdminAuthenticated: false,
-
-  allCustomers: [],
-  allOrders: [],
-  allInvoices: [],
-  adminLoading: false,
-
-  loading: false,
-  error: null,
-
-  // ==================== Normal User ====================
-
-  fetchUsers: async () => {
-    set({ loading: true, error: null });
-
-    try {
-      const res = await axios.get<Customer[]>(
-        `${API_URL}/customers`
-      );
-
-      set({
-        users: res.data,
-        loading: false,
-      });
-    } catch (error: unknown) {
-      const message =
-        error instanceof Error
-          ? error.message
-          : "خطا در دریافت اطلاعات";
-
-      set({
-        error: message,
-        loading: false,
-      });
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.replace("/dashboard");
     }
-  },
+  }, [isAuthenticated, router]);
 
-  // ==================== User Login ====================
+  if (isAuthenticated) {
+    return null;
+  }
 
-  login: async (nationalId, password) => {
-    set({ loading: true, error: null });
+  return (
+    <div className="min-h-screen bg-slate-50" dir="rtl">
+      {/* Gradient Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 via-transparent to-blue-400/10 -z-10" />
 
-    try {
-      const res = await axios.get<Customer[]>(
-        `${API_URL}/customers`
-      );
+      {/* Floating Shapes */}
+      <div className="absolute top-20 right-20 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute bottom-20 left-20 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl animate-pulse delay-1000" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-400/5 rounded-full blur-3xl" />
 
-      const users = res.data;
+      <div className="relative min-h-screen flex flex-col items-center justify-center p-6">
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 px-3.5 py-1.5 rounded-full mb-8">
+          <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+          <span className="text-[11px] font-medium text-blue-700 tracking-wide">
+            نسخه ۲.۰
+          </span>
+        </div>
 
-      const user = users.find(
-        (u) => u.nationalId === nationalId
-      );
+        {/* Logo & Brand */}
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl shadow-2xl shadow-blue-500/40 mb-5 relative group">
+            <Building2 className="w-10 h-10 text-white" />
+            <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-white/20 to-transparent" />
+            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-blue-500/20 to-blue-400/20 blur-xl -z-10 group-hover:blur-2xl transition" />
+          </div>
 
-      if (!user) {
-        set({ loading: false });
+          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2 tracking-tight">
+            فولادیار <span className="text-blue-600">کوروش</span>
+          </h1>
 
-        return {
-          success: false,
-          message: "❌ کاربری با این کد ملی یافت نشد",
-        };
-      }
+          <p className="text-base text-slate-500 font-normal">
+            سامانه جامع مدیریت مشتریان
+          </p>
+        </div>
 
-      if (user.password !== password) {
-        set({ loading: false });
+        {/* Features Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl w-full mb-10">
+          <div className="group bg-white rounded-xl p-4 text-center border border-slate-200 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300">
+            <div className="w-11 h-11 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform duration-300">
+              <Package className="w-5 h-5 text-blue-600" />
+            </div>
+            <p className="text-sm font-medium text-slate-700">
+              مدیریت حواله‌ها
+            </p>
+          </div>
 
-        return {
-          success: false,
-          message: "❌ رمز عبور اشتباه است",
-        };
-      }
+          <div className="group bg-white rounded-xl p-4 text-center border border-slate-200 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300">
+            <div className="w-11 h-11 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform duration-300">
+              <FileText className="w-5 h-5 text-blue-600" />
+            </div>
+            <p className="text-sm font-medium text-slate-700">
+              صورت‌برش‌ها
+            </p>
+          </div>
 
-      set({
-        currentUser: user,
-        isAuthenticated: true,
-        loading: false,
-        error: null,
-      });
+          <div className="group bg-white rounded-xl p-4 text-center border border-slate-200 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300">
+            <div className="w-11 h-11 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform duration-300">
+              <Users className="w-5 h-5 text-blue-600" />
+            </div>
+            <p className="text-sm font-medium text-slate-700">
+              مشتریان
+            </p>
+          </div>
+        </div>
 
-      localStorage.setItem("user", JSON.stringify(user));
+        {/* Login Buttons */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl w-full">
+          {/* Customer Login */}
+          <Link
+            href="/login"
+            className="group relative bg-white rounded-2xl p-6 border border-slate-200 hover:border-blue-300 hover:shadow-2xl hover:shadow-blue-500/20 transition-all duration-300 text-right"
+          >
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                <UserCircle className="w-6 h-6 text-white" />
+              </div>
 
-      return {
-        success: true,
-        message: "✅ ورود موفق",
-      };
-    } catch (error: unknown) {
-      set({
-        loading: false,
-        error: "خطا در ارتباط با سرور",
-      });
+              <div className="flex-1">
+                <h3 className="text-base font-bold text-slate-900 mb-1 group-hover:text-blue-600 transition">
+                  ورود مشتری ها
+                </h3>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  مشاهده حواله‌ها، صورت‌برش‌ها و سابقه سفارشات
+                </p>
+              </div>
+            </div>
+          </Link>
 
-      return {
-        success: false,
-        message: "❌ خطا در ارتباط با سرور",
-      };
-    }
-  },
+          {/* Employee Login */}
+          <Link
+            href="/adminLogin"
+            className="group relative bg-white rounded-2xl p-6 border border-slate-200 hover:border-blue-300 hover:shadow-2xl hover:shadow-blue-500/20 transition-all duration-300 text-right"
+          >
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                <ShieldCheck className="w-6 h-6 text-white" />
+              </div>
 
-  // ==================== User Logout ====================
+              <div className="flex-1">
+                <h3 className="text-base font-bold text-slate-900 mb-1 group-hover:text-blue-600 transition">
+                  ورود کارمندان
+                </h3>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  دسترسی به پنل مدیریت و ابزارهای سیستم
+                </p>
+              </div>
+            </div>
+          </Link>
+        </div>
 
-  logout: () => {
-    set({
-      currentUser: null,
-      isAuthenticated: false,
-    });
+        {/* Divider */}
+        <div className="flex items-center gap-4 mt-10 mb-4 max-w-2xl w-full">
+          <div className="h-px flex-1 bg-gradient-to-r from-transparent to-slate-200" />
+          <span className="text-xs text-slate-400 font-light">
+            گروه فولادیار کوروش
+          </span>
+          <div className="h-px flex-1 bg-gradient-to-l from-transparent to-slate-200" />
+        </div>
 
-    localStorage.removeItem("user");
-  },
-
-  setCurrentUser: (user) => {
-    set({
-      currentUser: user,
-      isAuthenticated: true,
-    });
-  },
-
-  // ==================== Admin Login ====================
-
-  adminLogin: async (nationalId, password) => {
-    set({ loading: true, error: null });
-
-    try {
-      const res = await axios.get<Admin[]>(
-        `${API_URL}/users`
-      );
-
-      const admins = res.data;
-
-      const admin = admins.find(
-        (u) =>
-          u.nationalId === nationalId &&
-          u.role === "admin"
-      );
-
-      if (!admin) {
-        set({ loading: false });
-
-        return {
-          success: false,
-          message: "❌ ادمینی با این کد ملی یافت نشد",
-        };
-      }
-
-      if (admin.password !== password) {
-        set({ loading: false });
-
-        return {
-          success: false,
-          message: "❌ رمز عبور اشتباه است",
-        };
-      }
-
-      set({
-        adminUser: admin,
-        isAdminAuthenticated: true,
-        loading: false,
-        error: null,
-      });
-
-      localStorage.setItem("admin", JSON.stringify(admin));
-
-      return {
-        success: true,
-        message: "✅ ورود ادمین موفق",
-      };
-    } catch (error: unknown) {
-      set({
-        loading: false,
-        error: "خطا در ارتباط با سرور",
-      });
-
-      return {
-        success: false,
-        message: "❌ خطا در ارتباط با سرور",
-      };
-    }
-  },
-
-  // ==================== Admin Logout ====================
-
-  adminLogout: () => {
-    set({
-      adminUser: null,
-      isAdminAuthenticated: false,
-      allCustomers: [],
-      allOrders: [],
-      allInvoices: [],
-    });
-
-    localStorage.removeItem("admin");
-  },
-
-  // ==================== Fetch Admin Data ====================
-
-  fetchAdminData: async () => {
-    set({ adminLoading: true });
-
-    try {
-      const [
-        customersRes,
-        ordersRes,
-        invoicesRes,
-      ] = await Promise.all([
-        axios.get<Customer[]>(`${API_URL}/customers`),
-        axios.get<Order[]>(`${API_URL}/orders`),
-        axios.get<Invoice[]>(`${API_URL}/invoice`),
-      ]);
-
-      set({
-        allCustomers: customersRes.data,
-        allOrders: ordersRes.data,
-        allInvoices: invoicesRes.data,
-        adminLoading: false,
-      });
-    } catch (error: unknown) {
-      console.error("Error fetching admin data:", error);
-
-      set({
-        adminLoading: false,
-      });
-    }
-  },
-}));
-
-export default useStore;
+        {/* Footer */}
+        <p className="text-xs text-slate-400/70 font-light">
+          © ۱۴۰۵ تمامی حقوق محفوظ است
+        </p>
+      </div>
+    </div>
+  );
+}
