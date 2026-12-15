@@ -1,40 +1,49 @@
-"use client"
 
-import Link from 'next/link';
-import { useState, useEffect, useRef } from 'react';
-import { useRouter } from 'next/navigation';
-import useStore from '../store/store';
-import { Building2, Lock, User, ArrowLeft, Sparkles } from 'lucide-react';
+"use client";
+
+import Link from "next/link";
+import { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
+import useStore from "../store/store";
+import {
+  Building2,
+  Lock,
+  User,
+  ArrowLeft,
+  Sparkles,
+} from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [nationalId, setNationalId] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+
+  const [nationalId, setNationalId] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
   const { login, isAuthenticated, loading } = useStore();
-  
-  const inputRef = useRef(null);
+
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (isAuthenticated) {
-      router.push('/dashboard');
+      router.push("/dashboard");
     }
   }, [isAuthenticated, router]);
 
   useEffect(() => {
-    if (inputRef.current) {
-      inputRef.current.focus();
-    }
+    inputRef.current?.focus();
   }, []);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
     e.preventDefault();
-    setError('');
+    setError("");
 
     const result = await login(nationalId, password);
 
     if (result.success) {
-      router.push('/dashboard');
+      router.push("/dashboard");
     } else {
       setError(result.message);
     }
@@ -44,16 +53,16 @@ export default function LoginPage() {
     <div className="min-h-screen bg-slate-50" dir="rtl">
       {/* Gradient Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 via-transparent to-blue-400/10 -z-10" />
-      
+
       {/* Floating Shapes */}
       <div className="absolute top-20 right-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
       <div className="absolute bottom-20 left-20 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl animate-pulse delay-1000" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-400/5 rounded-full blur-3xl" />
-      
+
       <div className="relative min-h-screen flex items-center justify-center p-6">
         {/* Back Button */}
-        <Link 
-          href="/" 
+        <Link
+          href="/"
           className="absolute top-6 right-6 p-2.5 hover:bg-slate-100 rounded-xl transition-colors"
         >
           <ArrowLeft className="w-5 h-5 text-slate-500" />
@@ -65,8 +74,14 @@ export default function LoginPage() {
             <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl shadow-lg shadow-blue-500/30 mb-4">
               <Building2 className="w-7 h-7 text-white" />
             </div>
-            <h1 className="text-xl font-bold text-slate-900">فولادیار کوروش</h1>
-            <p className="text-sm text-slate-500 mt-1">ورود به سامانه مدیریت</p>
+
+            <h1 className="text-xl font-bold text-slate-900">
+              فولادیار کوروش
+            </h1>
+
+            <p className="text-sm text-slate-500 mt-1">
+              ورود به سامانه مدیریت
+            </p>
           </div>
 
           {/* Card */}
@@ -74,7 +89,9 @@ export default function LoginPage() {
             {/* Badge */}
             <div className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-100 px-3 py-1 rounded-full mb-6">
               <Sparkles className="w-3 h-3 text-blue-600" />
-              <span className="text-[10px] font-medium text-blue-700">ورود کاربران</span>
+              <span className="text-[10px] font-medium text-blue-700">
+                ورود کاربران
+              </span>
             </div>
 
             {error && (
@@ -90,15 +107,19 @@ export default function LoginPage() {
                 <label className="block text-sm font-medium text-slate-700 mb-2">
                   کد ملی
                 </label>
+
                 <div className="relative">
                   <div className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
                     <User className="w-4 h-4" />
                   </div>
+
                   <input
                     ref={inputRef}
                     type="text"
                     value={nationalId}
-                    onChange={(e) => setNationalId(e.target.value)}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                      setNationalId(e.target.value)
+                    }
                     placeholder="•••••••••"
                     className="w-full pr-10 pl-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition text-slate-900 placeholder:text-slate-400"
                     required
@@ -111,14 +132,18 @@ export default function LoginPage() {
                 <label className="block text-sm font-medium text-slate-700 mb-2">
                   رمز عبور
                 </label>
+
                 <div className="relative">
                   <div className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
                     <Lock className="w-4 h-4" />
                   </div>
+
                   <input
                     type="password"
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                      setPassword(e.target.value)
+                    }
                     placeholder="••••••••"
                     className="w-full pr-10 pl-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition text-slate-900 placeholder:text-slate-400"
                     required
@@ -138,7 +163,7 @@ export default function LoginPage() {
                     در حال بررسی...
                   </div>
                 ) : (
-                  'ورود به حساب'
+                  "ورود به حساب"
                 )}
               </button>
             </form>
@@ -146,9 +171,9 @@ export default function LoginPage() {
             {/* Footer Links */}
             <div className="mt-6 text-center">
               <p className="text-sm text-slate-500">
-                حساب کاربری ندارید؟{' '}
-                <Link 
-                  href="/register" 
+                حساب کاربری ندارید؟{" "}
+                <Link
+                  href="/register"
                   className="text-blue-600 hover:text-blue-700 font-medium hover:underline transition"
                 >
                   ثبت‌نام

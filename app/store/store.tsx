@@ -1,146 +1,316 @@
-// src/store/store.js
 
-"use client"
+"use client";
+
 import { create } from "zustand";
-import axios from 'axios';
+import axios from "axios";
 
-const API_URL = 'http://localhost:4000';
+// آدرس API
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
-const useStore = create((set, get) => ({
-  // ==================== حالت اولیه ====================
-  
-  // کاربر عادی
+// ==================== Types ====================
+
+export type Customer = {
+  id: string;
+  name: string;
+  nationalId: string;
+  password: string;
+  phone?: string;
+  address?: string;
+  economicCode?: string;
+  createdAt?: string;
+};
+
+export type Admin = {
+  id: string;
+  name: string;
+  nationalId: string;
+  password: string;
+  role: string;
+};
+
+export type Order = {
+  id: string;
+  orderNumber: string;
+  customerId: string;
+  customerName: string;
+  customerPhone?: string;
+  customerAddress?: string;
+  date: string;
+  status: string;
+  productType: string;
+  brand: string;
+  thickness: number;
+  width: number;
+  unit: string;
+  totalWeight: number;
+  cutWeight: number;
+  remainingWeight: number;
+  unitPrice: number;
+  paid: boolean;
+  paymentDate: string | null;
+  shipped: boolean;
+  shippedDate: string | null;
+  invoiceIssued: boolean;
+  invoiceNumber?: string;
+  invoiceDate?: string;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type InvoiceItem = {
+  row: number;
+  productType: string;
+  brand: string;
+  thickness: number;
+  width: number;
+  length: string;
+  quantity: string;
+  bundle: string;
+  weight: number;
+  cutType: string;
+};
+
+export type Invoice = {
+  id: string;
+  orderId: string;
+  orderNumber: string;
+  customerId: string;
+  customerName: string;
+  invoiceNumber?: string;
+  date: string;
+  status: string;
+  items: InvoiceItem[];
+  totalItems: number;
+  totalWeightInvoices: number;
+  notes: string | null;
+  createdAt: string;
+  finalizedAt?: string;
+};
+
+export type AuthResult = {
+  success: boolean;
+  message: string;
+};
+
+// ==================== Store State ====================
+
+type StoreState = {
+  users: Customer[];
+  currentUser: Customer | null;
+  isAuthenticated: boolean;
+
+  adminUser: Admin | null;
+  isAdminAuthenticated: boolean;
+
+  allCustomers: Customer[];
+  allOrders: Order[];
+  allInvoices: Invoice[];
+  adminLoading: boolean;
+
+  loading: boolean;
+  error: string | null;
+
+  fetchUsers: () => Promise<void>;
+
+  login: (
+    nationalId: string,
+    password: string
+  ) => Promise<AuthResult>;
+
+  logout: () => void;
+
+  setCurrentUser: (user: Customer) => void;
+
+  adminLogin: (
+    nationalId: string,
+    password: string
+  ) => Promise<AuthResult>;
+
+  adminLogout: () => void;
+
+  fetchAdminData: () => Promise<void>;
+};
+
+// ==================== Zustand Store ====================
+
+const useStore = create<StoreState>((set) => ({
+  // حالت اولیه
   users: [],
   currentUser: null,
   isAuthenticated: false,
 
-  // ادمین
   adminUser: null,
   isAdminAuthenticated: false,
 
-  // دیتای ادمین
   allCustomers: [],
   allOrders: [],
   allInvoices: [],
   adminLoading: false,
 
-  // عمومی
   loading: false,
   error: null,
 
   // ==================== کاربر عادی ====================
 
-  // گرفتن همه کاربران
   fetchUsers: async () => {
     set({ loading: true, error: null });
+
     try {
-      const res = await axios.get(`${API_URL}/customers`);
-      set({ users: res.data, loading: false });
-    } catch (error) {
-      set({ error: error.message, loading: false });
+      const res = await axios.get<Customer[]>(
+        `${API_URL}/customers`
+      );
+
+      set({
+        users: res.data,
+        loading: false,
+      });
+    } catch (error: unknown) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "خطا در دریافت اطلاعات کاربران";
+
+      set({
+        error: message,
+        loading: false,
+      });
     }
   },
 
-  // لاگین کاربر عادی
   login: async (nationalId, password) => {
     set({ loading: true, error: null });
 
     try {
-      const res = await axios.get(`${API_URL}/customers`);
-      const users = res.data;
+      const res = await axios.get<Customer[]>(
+        `${API_URL}/customers`
+      );
 
-      const user = users.find((u) => u.nationalId === nationalId);
+      const user = res.data.find(
+        (u) => u.nationalId === nationalId
+      );
 
       if (!user) {
         set({ loading: false });
-        return { success: false, message: '❌ کاربری با این کد ملی یافت نشد' };
+
+        return {
+          success: false,
+          message: "❌ کاربری با این کد ملی یافت نشد",
+        };
       }
 
       if (user.password !== password) {
         set({ loading: false });
-        return { success: false, message: '❌ رمز عبور اشتباه است' };
+
+        return {
+          success: false,
+          message: "❌ رمز عبور اشتباه است",
+        };
       }
 
       set({
         currentUser: user,
         isAuthenticated: true,
         loading: false,
-        error: null
+        error: null,
       });
 
-      localStorage.setItem('user', JSON.stringify(user));
+      localStorage.setItem("user", JSON.stringify(user));
 
-      return { success: true, message: '✅ ورود موفق' };
-
-    } catch (error) {
+      return {
+        success: true,
+        message: "✅ ورود موفق",
+      };
+    } catch (error: unknown) {
       set({
         loading: false,
-        error: 'خطا در ارتباط با سرور'
+        error: "خطا در ارتباط با سرور",
       });
-      return { success: false, message: '❌ خطا در ارتباط با سرور' };
+
+      return {
+        success: false,
+        message: "❌ خطا در ارتباط با سرور",
+      };
     }
   },
 
-  // خروج کاربر عادی
   logout: () => {
     set({
       currentUser: null,
       isAuthenticated: false,
     });
-    localStorage.removeItem('user');
+
+    localStorage.removeItem("user");
   },
 
-  // تنظیم کاربر
   setCurrentUser: (user) => {
-    set({ currentUser: user, isAuthenticated: true });
+    set({
+      currentUser: user,
+      isAuthenticated: true,
+    });
   },
 
   // ==================== ادمین ====================
 
-  // 🔐 لاگین ادمین
   adminLogin: async (nationalId, password) => {
     set({ loading: true, error: null });
 
     try {
-      const res = await axios.get(`${API_URL}/users`);
-      const admins = res.data;
+      const res = await axios.get<Admin[]>(
+        `${API_URL}/users`
+      );
 
-      // فقط کاربر با role === 'admin' مجاز هست
-      const admin = admins.find(
-        (u) => u.nationalId === nationalId && u.role === 'admin'
+      const admin = res.data.find(
+        (u) =>
+          u.nationalId === nationalId &&
+          u.role === "admin"
       );
 
       if (!admin) {
         set({ loading: false });
-        return { success: false, message: '❌ ادمینی با این کد ملی یافت نشد' };
+
+        return {
+          success: false,
+          message: "❌ ادمینی با این کد ملی یافت نشد",
+        };
       }
 
       if (admin.password !== password) {
         set({ loading: false });
-        return { success: false, message: '❌ رمز عبور اشتباه است' };
+
+        return {
+          success: false,
+          message: "❌ رمز عبور اشتباه است",
+        };
       }
 
       set({
         adminUser: admin,
         isAdminAuthenticated: true,
         loading: false,
-        error: null
+        error: null,
       });
 
-      localStorage.setItem('admin', JSON.stringify(admin));
+      localStorage.setItem("admin", JSON.stringify(admin));
 
-      return { success: true, message: '✅ ورود ادمین موفق' };
-
-    } catch (error) {
+      return {
+        success: true,
+        message: "✅ ورود ادمین موفق",
+      };
+    } catch (error: unknown) {
       set({
         loading: false,
-        error: 'خطا در ارتباط با سرور'
+        error: "خطا در ارتباط با سرور",
       });
-      return { success: false, message: '❌ خطا در ارتباط با سرور' };
+
+      return {
+        success: false,
+        message: "❌ خطا در ارتباط با سرور",
+      };
     }
   },
 
-  // 🔐 خروج ادمین
   adminLogout: () => {
     set({
       adminUser: null,
@@ -149,19 +319,24 @@ const useStore = create((set, get) => ({
       allOrders: [],
       allInvoices: [],
     });
-    localStorage.removeItem('admin');
+
+    localStorage.removeItem("admin");
   },
 
-  // ==================== دیتای ادمین ====================
+  // ==================== اطلاعات ادمین ====================
 
-  // 📊 گرفتن همه دیتای سیستم (مشتری‌ها + حواله‌ها + صورت‌برش‌ها)
   fetchAdminData: async () => {
     set({ adminLoading: true });
+
     try {
-      const [customersRes, ordersRes, invoicesRes] = await Promise.all([
-        axios.get(`${API_URL}/customers`),
-        axios.get(`${API_URL}/orders`),
-        axios.get(`${API_URL}/invoice`),
+      const [
+        customersRes,
+        ordersRes,
+        invoicesRes,
+      ] = await Promise.all([
+        axios.get<Customer[]>(`${API_URL}/customers`),
+        axios.get<Order[]>(`${API_URL}/orders`),
+        axios.get<Invoice[]>(`${API_URL}/invoice`),
       ]);
 
       set({
@@ -170,12 +345,14 @@ const useStore = create((set, get) => ({
         allInvoices: invoicesRes.data,
         adminLoading: false,
       });
-    } catch (error) {
-      console.error('Error fetching admin data:', error);
-      set({ adminLoading: false });
+    } catch (error: unknown) {
+      console.error("Error fetching admin data:", error);
+
+      set({
+        adminLoading: false,
+      });
     }
   },
-
 }));
 
 export default useStore;

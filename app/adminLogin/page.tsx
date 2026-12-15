@@ -1,38 +1,43 @@
-"use client"
 
-import Link from 'next/link';
-import { useState, useEffect, useRef } from 'react';
-import { useRouter } from 'next/navigation';
-import useStore from '../store/store';
-import { Shield, Lock, User, ArrowLeft } from 'lucide-react';
+"use client";
+
+import Link from "next/link";
+import { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
+import useStore from "../store/store";
+import { Shield, Lock, User, ArrowLeft } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [nationalId, setNationalId] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+
+  const [nationalId, setNationalId] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
   const { adminLogin, isAdminAuthenticated, loading } = useStore();
 
-  const inputRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (isAdminAuthenticated) {
-      router.push('/adminDashboard');
+      router.push("/adminDashboard");
     }
   }, [isAdminAuthenticated, router]);
 
   useEffect(() => {
-    if (inputRef.current) inputRef.current.focus();
+    inputRef.current?.focus();
   }, []);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
     e.preventDefault();
-    setError('');
+    setError("");
 
     const result = await adminLogin(nationalId, password);
 
     if (result.success) {
-      router.push('/adminDashboard');
+      router.push("/adminDashboard");
     } else {
       setError(result.message);
     }
@@ -60,17 +65,24 @@ export default function AdminLoginPage() {
             <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl shadow-lg shadow-blue-500/40 mb-4">
               <Shield className="w-8 h-8 text-white" />
             </div>
-            <h1 className="text-xl font-bold text-white">فولادیار کوروش</h1>
-            <p className="text-sm text-slate-400 mt-1">ورود مدیران سیستم</p>
+
+            <h1 className="text-xl font-bold text-white">
+              فولادیار کوروش
+            </h1>
+
+            <p className="text-sm text-slate-400 mt-1">
+              ورود مدیران سیستم
+            </p>
           </div>
 
           {/* Card */}
           <div className="bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-2xl shadow-2xl shadow-blue-500/5 p-8">
-
             {/* Badge */}
             <div className="inline-flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/30 px-3 py-1 rounded-full mb-6">
               <Shield className="w-3 h-3 text-blue-400" />
-              <span className="text-[10px] font-medium text-blue-300">دسترسی محدود</span>
+              <span className="text-[10px] font-medium text-blue-300">
+                دسترسی محدود
+              </span>
             </div>
 
             {error && (
@@ -86,15 +98,19 @@ export default function AdminLoginPage() {
                 <label className="block text-sm font-medium text-slate-300 mb-2">
                   کد ملی ادمین
                 </label>
+
                 <div className="relative">
                   <div className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500">
                     <User className="w-4 h-4" />
                   </div>
+
                   <input
                     ref={inputRef}
                     type="text"
                     value={nationalId}
-                    onChange={(e) => setNationalId(e.target.value)}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                      setNationalId(e.target.value)
+                    }
                     placeholder="•••••••••"
                     className="w-full pr-10 pl-4 py-3.5 bg-slate-800/50 border border-slate-700 text-white rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition placeholder:text-slate-500"
                     required
@@ -107,14 +123,18 @@ export default function AdminLoginPage() {
                 <label className="block text-sm font-medium text-slate-300 mb-2">
                   رمز عبور
                 </label>
+
                 <div className="relative">
                   <div className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500">
                     <Lock className="w-4 h-4" />
                   </div>
+
                   <input
                     type="password"
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                      setPassword(e.target.value)
+                    }
                     placeholder="••••••••"
                     className="w-full pr-10 pl-4 py-3.5 bg-slate-800/50 border border-slate-700 text-white rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition placeholder:text-slate-500"
                     required
@@ -134,7 +154,7 @@ export default function AdminLoginPage() {
                     در حال بررسی...
                   </div>
                 ) : (
-                  'ورود به پنل مدیریت'
+                  "ورود به پنل مدیریت"
                 )}
               </button>
             </form>
@@ -143,7 +163,9 @@ export default function AdminLoginPage() {
           {/* Info Box */}
           <div className="mt-6 bg-slate-900/50 border border-slate-800 rounded-xl p-4">
             <p className="text-xs text-slate-500 text-center">
-              🔑 برای تست: کد ملی <span className="text-blue-400 font-mono">1234</span> و رمز <span className="text-blue-400 font-mono">1234</span>
+              🔑 برای تست: کد ملی{" "}
+              <span className="text-blue-400 font-mono">1234</span> و رمز{" "}
+              <span className="text-blue-400 font-mono">1234</span>
             </p>
           </div>
 
