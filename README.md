@@ -17,16 +17,16 @@ A web-based management system designed to simplify customer management, order tr
 ## 📸 Screenshots
 
 ### Admin Dashboard
-![Admin Dashboard](./screenshot/admin-dashboard.png)
+![Admin Dashboard](screenshot/admin-dashboard.png)
 
 ### Customer Dashboard
-![Customer Dashboard](./screenshot/customer-dashboard.png)
+![Customer Dashboard](screenshot/customer-dashboard.png)
 
 ### Orders Management
-![Orders Management](./screenshot/orders.png)
+![Orders Management](screenshot/orders.png)
 
 ### Cutting Invoices
-![Cutting Invoices](./screenshot/invoices.png)
+![Cutting Invoices](screenshot/invoices.png)
 
 ---
 
