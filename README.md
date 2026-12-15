@@ -1,36 +1,149 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# فولادیار کوروش | Fouladyar Kourosh
+
+A web-based management system designed to simplify customer management, order tracking, product inventory workflows, and cutting invoices for Fouladyar Kourosh Steel Group.
+
+**Live Demo:** [View Live Demo](YOUR_VERCEL_DEPLOYMENT_URL)
+
+**GitHub Repository:** [Afshin1400-n/fouladyar](https://github.com/Afshin1400-n/fouladyar)
+
+---
+
+## Overview
+
+Fouladyar Kourosh is a responsive web application built to help manage customer accounts, steel orders, invoices, and administrative operations in one centralized platform.
+
+The application provides separate access for customers and administrators, allowing each user to access the features relevant to their role.
+
+## Features
+
+### Customer Panel
+- Customer authentication and login.
+- View personal orders and order details.
+- Track order status and shipment information.
+- View cutting invoices and order history.
+- Access personal account information.
+
+### Admin Panel
+- Administrator authentication.
+- Manage and review customer information.
+- View and manage orders.
+- Access invoice information.
+- Monitor customer and order data.
+- Administrative dashboard.
+
+### General Features
+- Responsive and modern user interface.
+- Persian language and RTL layout.
+- Centralized state management.
+- API-based data communication.
+- Form validation and error handling.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | React framework |
+| React | UI development |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling |
+| Zustand | State management |
+| Axios | HTTP requests |
+| Lucide React | Icons |
+| JSON Server | Backend API during development |
+| Vercel | Deployment |
+
+## Project Structure
+
+```text
+app/
+├── adminDashboard/
+├── adminLogin/
+├── component/
+├── dashboard/
+├── invoice/
+├── invoice-view/
+├── invoices/
+├── login/
+├── register/
+├── store/
+│   └── store.tsx
+├── globals.css
+├── layout.tsx
+└── page.tsx
+```
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Afshin1400-n/fouladyar.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd fouladyar
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:4000
+```
+
+Set the API URL to your backend server address.
+
+### 5. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To create an optimized production build:
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+To run the production application locally:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+This project is deployed using [Vercel](https://fouladyar.vercel.app.com/).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+For deployment, configure the required environment variables in your Vercel project settings.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Goals
+
+This project was developed to build practical experience with modern frontend development technologies, including Next.js, TypeScript, Zustand, and API integration.
+
+It demonstrates practical implementation of authentication flows, role-based interfaces, state management, data handling, and responsive UI development.
+
+## Developer
+
+**Frontend Developer:** Afshin
+
+- GitHub: [Afshin1400-n](https://github.com/Afshin1400-n)
+
+---
+
+<p align="center">
+  Developed with ❤️ using Next.js and TypeScript
+</p>
