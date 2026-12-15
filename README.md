@@ -126,7 +126,7 @@ npm start
 
 ## Deployment
 
-This project is deployed using [Vercel](https://fouladyar.vercel.app.com/).
+This project is deployed using [Vercel](https://fouladyar.vercel.app).
 
 For deployment, configure the required environment variables in your Vercel project settings.
 
