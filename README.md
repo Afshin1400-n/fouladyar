@@ -16,9 +16,6 @@ A web-based management system designed to simplify customer management, order tr
 
 ## 📸 Screenshots
 
-### Homepage
-![Homepage](screenshots/home.png)
-
 ### Admin Dashboard
 ![Admin Dashboard](screenshots/admin-dashboard.png)
 
