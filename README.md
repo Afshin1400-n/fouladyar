@@ -8,7 +8,7 @@
 ![Zustand](https://img.shields.io/badge/Zustand-5-orange?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-**A role-based management platform for a steel fabrication company — replacing Excel spreadsheets with a structured web application.**
+**A role-based management platform for a steel fabrication company — replacing phone-based order registration and Excel spreadsheets with a structured web application.**
 
 [🌐 Live Demo](https://fouladyar.vercel.app) · [📸 Screenshots](#-screenshots) · [⚙️ Tech Stack](#-tech-stack) · [🚀 Getting Started](#-getting-started)
 
@@ -27,6 +27,7 @@
 - [Project Structure](#-project-structure)
 - [Getting Started](#-getting-started)
 - [What I Learned](#-what-i-learned)
+- [License](#-license)
 
 ---
 
@@ -41,16 +42,19 @@ A steel fabrication company managed its daily operations manually:
 - **No audit trail:** Order history was easily lost or overwritten.
 
 **The goal:** Build a centralized, role-based web platform where customers can **register their own cutting orders online — no phone calls, no waiting on hold** — and track their order status and invoices in real time.
+
+---
+
 ## 💡 The Solution
 
-**Fouladyar** (Persian: فولادیار) is a role-based management platform with two distinct panels:
+**Fouladyar** (Persian: فولادیار — "Steel Assistant") is a role-based management platform with two distinct panels:
 
 | Panel | Who uses it | What they can do |
 |-------|-------------|------------------|
 | **Admin Panel** | Company staff | Manage customers, create orders, register cutting weights, issue invoices, track order lifecycle |
-| **Customer Panel** | Clients | View order status, track cutting progress, download invoices |
+| **Customer Panel** | Clients | Register cutting orders online, view order status, track cutting progress, download invoices |
 
-The platform digitizes the entire workflow: **order creation → weight registration → invoice generation → final confirmation**.
+The platform digitizes the entire workflow: **order registration → weight registration → invoice generation → final confirmation**.
 
 ---
 
@@ -85,6 +89,7 @@ These were the non-obvious choices I made and why:
 - **Order Lifecycle** — Track status from `pending` → `in-progress` → `completed`
 
 ### 👤 Customer Panel
+- **Self-Service Order Registration** — Customers register cutting orders online, no phone calls
 - **Order Tracking** — Real-time status of active orders
 - **Invoice History** — View and download past invoices
 - **Profile Management** — Update contact information
@@ -117,16 +122,68 @@ These were the non-obvious choices I made and why:
 > ![Admin Dashboard](./screenshots/admin-dashboard.png)
 
 > **Order Creation Flow**
-> ![Order Creation](./screenshots/order-creation.png)
+> ![Order Creation](./screenshots/orders.png)
 
 > **Customer Panel**
-> ![Customer Panel](./screenshots/customer-panel.png)
+> ![Customer Panel](./screenshots/customer-dashboard.png)
 
 > **Invoice View**
-> ![Invoice](./screenshots/invoice.png)
-
-*(Replace these paths with your actual screenshot files)*
+> ![Invoice](./screenshots/invoices.png)
 
 ---
 
 ## 📁 Project Structure
+
+fouladyar/
+├── app/                    # Next.js App Router pages
+│   ├── admin/              # Admin panel routes
+│   ├── customer/           # Customer panel routes
+│   └── layout.tsx          # Root layout (RTL, Persian)
+├── components/             # Reusable UI components
+├── lib/                    # API client, stores, utilities
+├── public/                 # Static assets
+├── screenshots/            # README screenshots
+├── db.json                 # JSON Server mock data
+├── package.json
+└── README.md
+
+---
+
+## 🚀 Getting Started
+
+git clone https://github.com/Afshin1400-n/fouladyar.git
+cd fouladyar
+npm install
+npx json-server --watch db.json --port 3001
+npm run dev
+
+Open http://localhost:3000 in your browser.
+
+**Demo credentials:**
+- Admin: `admin` / `1234`
+- Customer: `1234` / `1234`
+
+---
+
+## 📚 What I Learned
+
+- **State management at scale:** Zustand made it easy to share order/invoice state across many components without prop drilling.
+- **TypeScript as a design tool:** Defining the `Order`, `Customer`, and `Invoice` types first made the UI logic much clearer.
+- **RTL-first UI:** Building for Persian users forced me to think about layout direction from day one — not as a patch.
+- **Validation matters:** The weight registration flow taught me that catching invalid data at the form boundary is cheaper than debugging it later.
+
+---
+
+## 📄 License
+
+MIT — feel free to use this project as a reference.
+
+---
+
+<div align="center">
+
+**Built by [Afshin](https://github.com/Afshin1400-n)**
+
+⭐ If this project helped you, consider giving it a star!
+
+</div>
