@@ -32,17 +32,15 @@
 
 ## 🎯 The Problem
 
-A steel fabrication company (**Group Kourosh Steel**) tracked its daily operations manually in Excel:
+A steel fabrication company managed its daily operations manually:
 
-- Customer orders and cutting weights were recorded in scattered spreadsheets
-- Weight calculations were error-prone and hard to verify
-- Customers had **no visibility** into their order status or invoices
-- There was no audit trail — order history was easily lost
+- **Phone-based order registration:** Customers had to call the company to register their cutting orders — and often waited on hold for long periods.
+- **Scattered spreadsheets:** Order details, cutting weights, and customer information were recorded in separate Excel files.
+- **Error-prone weight calculations:** Manual weight entry led to mistakes that were hard to trace and verify.
+- **No customer visibility:** Customers had no way to check their order status or invoice history without calling again.
+- **No audit trail:** Order history was easily lost or overwritten.
 
-**The goal:** Replace manual tracking with a centralized, role-based web platform that both the company's staff and its customers could use.
-
----
-
+**The goal:** Build a centralized, role-based web platform where customers can **register their own cutting orders online — no phone calls, no waiting on hold** — and track their order status and invoices in real time.
 ## 💡 The Solution
 
 **Fouladyar** (Persian: فولادیار) is a role-based management platform with two distinct panels:
