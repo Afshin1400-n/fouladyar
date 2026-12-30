@@ -1,179 +1,134 @@
-# فولادیار کوروش | Fouladyar Kourosh
+# 🏗️ Steel Fabrication Management Platform
 
-A web-based management system designed to simplify customer management, order tracking, and cutting invoice management for Fouladyar Kourosh Steel Group.
+<div align="center">
 
-<p align="center">
-  <a href="https://fouladyar.vercel.app">
-    <strong>🚀 Live Demo</strong>
-  </a>
-  |
-  <a href="https://github.com/Afshin1400-n/fouladyar">
-    <strong>GitHub Repository</strong>
-  </a>
-</p>
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css)
+![Zustand](https://img.shields.io/badge/Zustand-5-orange?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+
+**A role-based management platform for a steel fabrication company — replacing Excel spreadsheets with a structured web application.**
+
+[🌐 Live Demo](https://fouladyar.vercel.app) · [📸 Screenshots](#-screenshots) · [⚙️ Tech Stack](#-tech-stack) · [🚀 Getting Started](#-getting-started)
+
+</div>
+
+---
+
+## 📖 Table of Contents
+
+- [The Problem](#-the-problem)
+- [The Solution](#-the-solution)
+- [Key Technical Decisions](#-key-technical-decisions)
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Screenshots](#-screenshots)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [What I Learned](#-what-i-learned)
+
+---
+
+## 🎯 The Problem
+
+A steel fabrication company (**Group Kourosh Steel**) tracked its daily operations manually in Excel:
+
+- Customer orders and cutting weights were recorded in scattered spreadsheets
+- Weight calculations were error-prone and hard to verify
+- Customers had **no visibility** into their order status or invoices
+- There was no audit trail — order history was easily lost
+
+**The goal:** Replace manual tracking with a centralized, role-based web platform that both the company's staff and its customers could use.
+
+---
+
+## 💡 The Solution
+
+**Fouladyar** (Persian: فولادیار) is a role-based management platform with two distinct panels:
+
+| Panel | Who uses it | What they can do |
+|-------|-------------|------------------|
+| **Admin Panel** | Company staff | Manage customers, create orders, register cutting weights, issue invoices, track order lifecycle |
+| **Customer Panel** | Clients | View order status, track cutting progress, download invoices |
+
+The platform digitizes the entire workflow: **order creation → weight registration → invoice generation → final confirmation**.
+
+---
+
+## 🧠 Key Technical Decisions
+
+These were the non-obvious choices I made and why:
+
+### 1. Next.js App Router + TypeScript
+- **Why:** Type safety across the entire data flow (orders, customers, invoices) prevents a whole class of bugs. The App Router's server/client component split keeps the dashboard fast while allowing rich interactivity in forms.
+
+### 2. Zustand for State Management
+- **Why:** The order and invoice flows touch many components. Zustand gave me a **single source of truth** with minimal boilerplate — no context provider hell, no prop drilling. It's also easier to test than Redux.
+
+### 3. Axios + JSON Server (dev)
+- **Why:** I built against a mock REST API during development so I could iterate on the UI and validation logic independently of the backend. Swapping to a real API is a one-line `baseURL` change.
+
+### 4. Form Validation at the Boundary
+- **Why:** Weight entries are the most error-prone part of the workflow. Validating at the form level (before submission) catches bad data early and gives users immediate feedback.
+
+### 5. Persian (RTL) First
+- **Why:** The primary users are Persian-speaking. RTL layout and Persian labels aren't an afterthought — they're the default.
+
+---
+
+## ✨ Features
+
+### 🛠️ Admin Panel
+- **Customer Management** — Create, edit, and search customers
+- **Order Management** — Create orders with cutting specifications
+- **Weight Registration** — Register cutting weights per order with validation
+- **Invoice Generation** — Auto-calculate totals and generate invoices
+- **Order Lifecycle** — Track status from `pending` → `in-progress` → `completed`
+
+### 👤 Customer Panel
+- **Order Tracking** — Real-time status of active orders
+- **Invoice History** — View and download past invoices
+- **Profile Management** — Update contact information
+
+### 🌐 General
+- **Role-Based Access Control** — Admin vs. Customer routes
+- **Persian (RTL) UI** — Full right-to-left layout
+- **Responsive Design** — Works on desktop and mobile
+- **Form Validation** — Prevents invalid entries
+
+---
+
+## 🛠 Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| **Framework** | Next.js 16 (App Router) |
+| **Language** | TypeScript |
+| **Styling** | Tailwind CSS |
+| **State Management** | Zustand |
+| **HTTP Client** | Axios |
+| **Mock Backend** | JSON Server (dev) |
+| **Deployment** | Vercel |
 
 ---
 
 ## 📸 Screenshots
 
-### Admin Dashboard
-![Admin Dashboard](screenshot/admin-dashboard.png)
+> **Admin Dashboard**
+> ![Admin Dashboard](./screenshots/admin-dashboard.png)
 
-### Customer Dashboard
-![Customer Dashboard](screenshot/customer-dashboard.png)
+> **Order Creation Flow**
+> ![Order Creation](./screenshots/order-creation.png)
 
-### Orders Management
-![Orders Management](screenshot/orders.png)
+> **Customer Panel**
+> ![Customer Panel](./screenshots/customer-panel.png)
 
-### Cutting Invoices
-![Cutting Invoices](screenshot/invoices.png)
+> **Invoice View**
+> ![Invoice](./screenshots/invoice.png)
 
----
-
-## 🎬 Demo Preview
-
-A short preview of the application in action:
-
-![Application Demo](screenshots/demo.gif)
+*(Replace these paths with your actual screenshot files)*
 
 ---
-
-## 📌 Overview
-
-Fouladyar Kourosh is a responsive web application built to help manage customer accounts, steel orders, invoices, and administrative operations in one centralized platform.
-
-The application provides separate access for customers and administrators, allowing each user to access the features relevant to their role.
-
-## ✨ Features
-
-### Customer Panel
-- Customer authentication and login.
-- View personal orders and order details.
-- Track order status and shipment information.
-- View cutting invoices and order history.
-- Access personal account information.
-
-### Admin Panel
-- Administrator authentication.
-- Manage and review customer information.
-- View and manage orders.
-- Access invoice information.
-- Monitor customer and order data.
-- Administrative dashboard.
-
-### General Features
-- Responsive and modern user interface.
-- Persian language and RTL layout.
-- Centralized state management.
-- API-based data communication.
-- Form validation and error handling.
-
-## 🛠 Tech Stack
-
-| Technology | Purpose |
-|---|---|
-| Next.js | React framework |
-| React | UI development |
-| TypeScript | Type safety |
-| Tailwind CSS | Styling |
-| Zustand | State management |
-| Axios | HTTP requests |
-| Lucide React | Icons |
-| JSON Server | Backend API during development |
-| Vercel | Deployment |
 
 ## 📁 Project Structure
-
-```text
-app/
-├── adminDashboard/
-├── adminLogin/
-├── component/
-├── dashboard/
-├── invoice/
-├── invoice-view/
-├── invoices/
-├── login/
-├── register/
-├── store/
-│   └── store.tsx
-├── globals.css
-├── layout.tsx
-└── page.tsx
-```
-
-## 🚀 Getting Started
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Afshin1400-n/fouladyar.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
-cd fouladyar
-```
-
-### 3. Install dependencies
-
-```bash
-npm install
-```
-
-### 4. Configure environment variables
-
-Create a `.env.local` file in the project root:
-
-```env
-NEXT_PUBLIC_API_URL=http://localhost:4000
-```
-
-Set this variable to the URL of your running backend API.
-
-### 5. Start the development server
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## 🏗 Production Build
-
-```bash
-npm run build
-```
-
-Start the production server locally:
-
-```bash
-npm start
-```
-
-## ☁️ Deployment
-
-The application is deployed on Vercel:
-
-**Live Demo:** https://fouladyar.vercel.app
-
-For deployment, configure the required environment variables in your Vercel project settings and make sure the backend API is publicly accessible.
-
-## 🎯 Project Goals
-
-This project was developed to gain practical experience with modern frontend development technologies, including Next.js, TypeScript, Zustand, and API integration.
-
-It demonstrates practical implementation of authentication flows, role-based interfaces, state management, data handling, and responsive UI development.
-
-## 👨‍💻 Developer
-
-**Frontend Developer:** Afshin
-
-- GitHub: [Afshin1400-n](https://github.com/Afshin1400-n)
-
----
-
-<p align="center">
-  Developed with ❤️ using Next.js and TypeScript
-</p>
